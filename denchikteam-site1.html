@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DENCHIK TEAM</title>
+    <style>
+        :root {
+            --bg-page: #1a1a1a;
+            --bg-content: #262626;
+            --text-main: #d4d4d4;
+            --text-muted: #a0a0a0;
+            --link: #4da6ff;
+            --note-bg: #2e3b2e;
+            --note-border: #3d4f3d;
+            --note-title: #8fbc8f;
+            --info-bg: #2b3a42;
+            --info-border: #3a4d57;
+            --info-title: #8fc7e8;
+            --danger-bg: #3e2b2b;
+            --danger-border: #5a3a3a;
+            --danger-title: #e88f8f;
+            --table-border: #3a3a3a;
+            --table-header-bg: #303030;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: var(--bg-page);
+            color: var(--text-main);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            background-color: var(--bg-content);
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #e0e0e0;
+            margin-top: 0;
+            margin-bottom: 30px;
+        }
+
+        .logo-wrapper {
+            text-align: center;
+            margin: 20px 0 40px;
+        }
+
+        .logo-wrapper img {
+            max-width: 400px;
+            width: 100%;
+            height: auto;
+        }
+
+        /* Информационные блоки (note / info / danger) */
+        .admonition {
+            border-radius: 6px;
+            padding: 16px 20px;
+            margin: 20px 0;
+            border-left: 4px solid;
+        }
+
+        .admonition-title {
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .admonition-note {
+            background-color: var(--note-bg);
+            border-color: var(--note-border);
+        }
+        .admonition-note .admonition-title {
+            color: var(--note-title);
+        }
+
+        .admonition-info {
+            background-color: var(--info-bg);
+            border-color: var(--info-border);
+        }
+        .admonition-info .admonition-title {
+            color: var(--info-title);
+        }
+
+        .admonition-danger {
+            background-color: var(--danger-bg);
+            border-color: var(--danger-border);
+        }
+        .admonition-danger .admonition-title {
+            color: var(--danger-title);
+        }
+
+        .admonition p {
+            margin: 6px 0;
+        }
+
+        /* Ссылки */
+        a {
+            color: var(--link);
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+
+        /* Оглавление */
+        .toc {
+            background-color: #2a2a2a;
+            border: 1px solid var(--table-border);
+            border-radius: 6px;
+            padding: 16px 24px;
+            margin: 24px 0;
+        }
+
+        .toc-title {
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #e0e0e0;
+        }
+
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        .toc li {
+            margin: 6px 0;
+        }
+
+        .toc ul ul {
+            padding-left: 20px;
+            margin-top: 4px;
+        }
+
+        /* Разделители */
+        hr {
+            border: none;
+            border-top: 1px solid #3a3a3a;
+            margin: 30px 0;
+        }
+
+        /* Заголовки разделов */
+        h2 {
+            font-size: 1.5rem;
+            color: #e0e0e0;
+            margin-top: 30px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #3a3a3a;
+            padding-bottom: 6px;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            color: #e0e0e0;
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }
+
+        h4 {
+            font-size: 1rem;
+            color: #cccccc;
+            margin-top: 18px;
+            margin-bottom: 8px;
+        }
+
+        /* Таблицы */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+            font-size: 0.95rem;
+        }
+
+        th, td {
+            border: 1px solid var(--table-border);
+            padding: 10px 12px;
+            vertical-align: top;
+        }
+
+        th {
+            background-color: var(--table-header-bg);
+            color: #e0e0e0;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        td:first-child {
+            width: 45%;
+        }
+
+        td:last-child {
+            word-break: break-word;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 640px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 20px;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+            table {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Добро пожаловать Welcome</h1>
+
+        <div class="logo-wrapper">
+            <img src="https://i.ibb.co/BT8cYJR/DTlogo3.png" alt="DENCHIK TEAM">
+        </div>
+
+        <div class="admonition admonition-note">
+            <div class="admonition-title">ℹ️ DENCHIK TEAM</div>
+            <p>Официальная <a href="https://wikipedia.org/wiki/Pastebin">Pastebin</a>-страница для публикации обновлений связанных с видео, а также ссылок на скачивание ресурсов</p>
+            <p>The official <a href="https://wikipedia.org/wiki/Pastebin">Pastebin</a>-page for publishing video related updates and links to download resources</p>
+        </div>
+
+        <div class="admonition admonition-info">
+            <div class="admonition-title">💡 Ссылки на YouTube, Discord, донат и т.д/Links to YouTube, Discord, donate, etc.</div>
+            <p>
+                <a href="https://youtube.com/@denchikteam">YouTube</a><br>
+                <a href="https://discord.com/invite/4yTuUzU">Discord</a><br>
+                <a href="https://donationalerts.com/r/denchikteam">Донат/Donate</a><br>
+                <a href="https://kick.com/denchikteam">Kick</a><br>
+                <a href="https://trovo.live/s/DENCHIKTEAM">Trovo</a>
+            </p>
+        </div>
+
+        <hr>
+
+        <div class="toc">
+            <div class="toc-title">Содержание/Contents</div>
+            <ul>
+                <li><a href="#updates">Обновления/updates a.k.a (UPD)</a>
+                    <ul>
+                        <li><a href="#start">(START)</a></li>
+                        <li><a href="#upd5">UPD5</a></li>
+                    </ul>
+                </li>
+                <li><a href="#downloads">Ссылки на скачивание/Download links</a>
+                    <ul>
+                        <li><a href="#xash3d">Xash3d</a></li>
+                        <li><a href="#blood">Blood (1997)</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <hr>
+
+        <h2 id="updates">Обновления/updates a.k.a (UPD)</h2>
+
+        <h4 id="start">(START)</h4>
+
+        <p><strong>Всем привет с вами DENCHIK. Эту Pastebin-страницу я сделал с целью публикации новостей и хранения ссылок на скачивание ресурсов связанных с видео. Причиной же стало недавнее превышение лимита на количество символов в описании под <a href="https://youtu.be/R5i5hxfe-eo">этим</a> видео, мне просто некуда внести заметку о том если вдруг что-то изменится в ходе разработок и т.д.<br>
+        Поэтому проверяйте описания, закрепленные комментарии под моими видео и эту страницу чтобы быть в курсе новостей.<br>
+        С этого момента на <a href="https://youtu.be/R5i5hxfe-eo">втором туториале про КС 1.6 на Xash3d</a> обновления будут публиковаться в закрепленном комментарии и на этой странице.<br>
+        Также еще одной причиной для создания стала возможность временного и перманентного удаления одного из моего видео, такое уже происходило раньше и чтобы не быть дезориентированным советую чаще посещать эту страницу или присоединиться к моему Discord серверу.<br>
+        Различные ссылки на скачивание будут ниже (в таблице). Вверху есть содержание чтобы быстро переключиться на раздел.<br>
+        О битых ссылках сообщайте в комментариях на YouTube и Discord сервере.</strong></p>
+
+        <p><strong>Hello everyone, this is DENCHIK. I made this Pastebin page for the purpose of publishing news and storing links to download video related resources. The reason for this was the recent exceeding of the character limit in the description under <a href="https://youtu.be/R5i5hxfe-eo">this</a> video, I just have no space to put a note if something changes in the process of development and etc.<br>
+        So check the descriptions, pinned comments under my videos and this page to stay informed.<br>
+        From now on <a href="https://youtu.be/R5i5hxfe-eo">second tutorial about CS 1.6 on Xash3d</a> updates will be posted in the pinned comments and on this page.<br>
+        Also another reason for the creation was the possibility of temporary or permanent deletion of one of my videos, this has happened before and to avoid being disoriented I advise you to visit this page more often or join my Discord server.<br>
+        The various download links will be below (in a table). There is content section at the top to quickly switch to a section.<br>
+        Report broken links in the comments on YouTube and Discord server.</strong></p>
+
+        <h4 id="upd5">UPD5</h4>
+
+        <p><strong>(CS16CLIENT)</strong></p>
+
+        <p><strong>Сегодня было обнаружено то что радио команды на кнопках z x c могут работать достаточно прописать в консоль _extended_menus 0. Помимо этого можно заставить работать меню настроек игры и ботов во время матча. Для этого нужно забиндить любые клавиши на команды exec touch/cmd/cmd и exec touch/bots/bots, например bind h touch/cmd/cmd. Эти меню умеют использовать мышку и при помощи них вы сможете легко настроить ботов, записать демку, настроить режим меню и многие другие вещи.</strong></p>
+
+        <p><strong>We found out today that radio commands on the buttons z x c can work if you just write _extended_menus 0 in the console. In addition, you can make the menu of game settings and bots work during the match. To do this you need to bind any keys to the commands exec touch/cmd/cmd and exec touch/bots/bots, for example bind h touch/cmd/cmd. These menus can use the mouse and with them you can easily customize bots, record a demo, customize the menu mode and many other things.</strong></p>
+
+        <hr>
+
+        <h2 id="downloads">Ссылки на скачивание/Download links</h2>
+
+        <h3 id="xash3d">Xash3d</h3>
+
+        <div class="admonition admonition-danger">
+            <div class="admonition-title">⚠️ Внимание! / Attention!</div>
+            <p>13 сентября FWGS сделали оповещение в своем Discord сервере, Xash3d FWGS больше не доступен в Google Play. Но скачать оригинальный движок и клиент КС 1.6 под андроид можно через GitHub ссылки внизу. Также я загрузил на Google Drive старые версии движка и клиента 0.19 которые с GitHub не доступны.</p>
+            <p>On September 13, FWGS made an alert in their Discord server, Xash3d FWGS is no longer available on Google Play. But you can download original engine and client of CS 1.6 for android via GitHub links below. I also uploaded to Google Drive old versions of the engine and client 0.19 which are not available from GitHub.</p>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Название/Name</th>
+                    <th>Ссылка/Link</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Официальный репозиторий Xash3d FWGS (самые свежие версии тут) Official Xash3d FWGS repository (latest versions here)</td>
+                    <td><a href="https://github.com/FWGS/xash3d-fwgs">https://github.com/FWGS/xash3d-fwgs</a></td>
+                </tr>
+                <tr>
+                    <td>Официальный репозиторий cs16client (Для версии движка 0.20) Official cs16client repository (For engine version 0.20)</td>
+                    <td><a href="https://github.com/Velaron/cs16-client">https://github.com/Velaron/cs16-client</a></td>
+                </tr>
+                <tr>
+                    <td>Папка valve/valve folder</td>
+                    <td><a href="https://drive.google.com/file/d/1xnBdl7Y5dCK2kC5MPE0L1C7jegRC7iqF/view?usp=drive_link">https://drive.google.com/file/d/1xnBdl7Y5dCK2kC5MPE0L1C7jegRC7iqF/view?usp=drive_link</a></td>
+                </tr>
+                <tr>
+                    <td>Папка cstrike/cstrike folder</td>
+                    <td><a href="https://drive.google.com/file/d/1sOQW85mZhI7jTUAjGltLUz3Ae_Qtfk7l/view?usp=drive_link">https://drive.google.com/file/d/1sOQW85mZhI7jTUAjGltLUz3Ae_Qtfk7l/view?usp=drive_link</a></td>
+                </tr>
+                <tr>
+                    <td>Старая версия движка Xash3d FWGS 0.19 Old Xash3d FWGS engine (version 0.19)</td>
+                    <td>
+                        <a href="https://drive.google.com/file/d/1un0CoVbsYrhC7D93hMxMwvGyTjx1qiV4/view?usp=drive_link">Google Drive</a><br>
+                        <a href="https://play.google.com/store/apps/details?id=in.celest.xash3d.hl&pcampaignid=web_share">Google Play</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Старая версия клиента cs16client 0.19 Old version of the client cs16client (version 0.19)</td>
+                    <td>
+                        <a href="https://drive.google.com/file/d/16gnFeCcWYTZpfk4-OoVq8uwO-Lkf3jCR/view?usp=drive_link">Google Drive</a><br>
+                        <a href="https://play.google.com/store/apps/details?id=in.celest.xash3d.cs16client&pcampaignid=web_share">Google Play</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>Cx проводник (Может понадобиться для установки версии 0.20) Cx explorer (May be needed to install version 0.20)</td>
+                    <td><a href="https://play.google.com/store/apps/details?id=com.cxinventor.file.explorer&pcampaignid=web_share">https://play.google.com/store/apps/details?id=com.cxinventor.file.explorer&pcampaignid=web_share</a></td>
+                </tr>
+                <tr>
+                    <td>Новая версия движка Xash3d FWGS 0.20 в Google Play New version of Xash3d FWGS engine (0.20) on Google Play</td>
+                    <td><a href="https://play.google.com/store/apps/details?id=su.xash.engine&pcampaignid=web_share">https://play.google.com/store/apps/details?id=su.xash.engine&pcampaignid=web_share</a></td>
+                </tr>
+                <tr>
+                    <td>Новая версия клиента cs16client в Google Play (версия 0.20) New version of cs16client in Google Play (version 0.20)</td>
+                    <td><a href="https://play.google.com/store/apps/details?id=su.xash.cs16client&pcampaignid=web_share">https://play.google.com/store/apps/details?id=su.xash.cs16client&pcampaignid=web_share</a></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3 id="blood">Blood (1997)</h3>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Название/Name</th>
+                    <th>Ссылка/Link</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Blood</td>
+                    <td>
+                        Яндекс Диск: <a href="https://disk.yandex.ru/d/hRwVDA6et783pQ">https://disk.yandex.ru/d/hRwVDA6et783pQ</a><br>
+                        Google Drive: <a href="https://drive.google.com/file/d/1B7U8S7KPdsFEjNxJ5XJ1PlW3W1E30A0N">https://drive.google.com/file/d/1B7U8S7KPdsFEjNxJ5XJ1PlW3W1E30A0N</a>
+                    </td>
+                </tr>
+                <tr>
+                    <td>BuildGDX</td>
+                    <td><a href="https://m210.duke4.net/">https://m210.duke4.net/</a></td>
+                </tr>
+                <tr>
+                    <td>NBlood [Скачивайте архивы nblood_win32 или win64, если у вас 32-битная и 64-битная Windows соответственно Download the nblood_win32 or win64 archives if you have 32-bit and 64-bit Windows respectively]</td>
+                    <td><a href="https://github.com/nukeykt/NBlood/releases/">https://github.com/nukeykt/NBlood/releases/</a></td>
+                </tr>
+                <tr>
+                    <td>Raze</td>
+                    <td><a href="https://github.com/ZDoom/Raze">https://github.com/ZDoom/Raze</a></td>
+                </tr>
+                <tr>
+                    <td>Blood Fresh Supply</td>
+                    <td>
+                        Steam: <a href="https://store.steampowered.com/app/1010750/Blood_Fresh_Supply/">https://store.steampowered.com/app/1010750/Blood_Fresh_Supply/</a><br>
+                        GOG: <a href="https://www.gog.com/game/blood_fresh_supply">https://www.gog.com/game/blood_fresh_supply</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
