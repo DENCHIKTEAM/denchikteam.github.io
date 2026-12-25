@@ -370,7 +370,7 @@
         <div class="summary-boxes">
             <div class="admonition admonition-note">
                 <div class="admonition-title" id="desc-title">ℹ️ Описание</div>
-                <p id="desc-ru">Официальный GitHub Pages‑сайт для публикации обновлений, связанных с видео, а также ссылок на скачивание ресурсов.</p>
+                <p id="desc-ru">Официальный GitHub Pages‑сайт для публикации обновлений, связанных с видео, а также ссылок на скачивание ресурсов.</p>
                 <p id="desc-en" style="display:none;">The official GitHub Pages site for publishing video-related updates and links to download resources.</p>
             </div>
 
@@ -401,7 +401,7 @@
     <section class="tab-content active" id="tab-updates">
         <!-- Внутреннее оглавление раздела -->
         <div class="toc">
-            <div class="toc-title" id="toc-upd-title">Содержание/Contents</div>
+            <div class="toc-title" id="toc-upd-title">Содержание</div>
             <ul>
                 <li><a href="#start" id="toc-start-link">(START)</a></li>
                 <li><a href="#upd5" id="toc-upd5-link">UPD5</a></li>
@@ -446,7 +446,7 @@
     <section class="tab-content" id="tab-downloads">
         <!-- Внутреннее оглавление раздела -->
         <div class="toc">
-            <div class="toc-title" id="toc-dl-title">Содержание/Contents</div>
+            <div class="toc-title" id="toc-dl-title">Содержание</div>
             <ul>
                 <li><a href="#xash3d" id="toc-xash3d-link">Xash3d</a></li>
                 <li><a href="#blood" id="toc-blood-link">Blood (1997)</a></li>
@@ -618,9 +618,9 @@
             ? 'Ссылки на скачивание'
             : 'Download Links';
 
-        // Внутренние оглавления
-        document.getElementById('toc-upd-title').textContent = lang === 'ru' ? 'Содержание/Contents' : 'Contents';
-        document.getElementById('toc-dl-title').textContent = lang === 'ru' ? 'Содержание/Contents' : 'Contents';
+        // Внутренние оглавления (исправлено: чистое Содержание / Contents)
+        document.getElementById('toc-upd-title').textContent = lang === 'ru' ? 'Содержание' : 'Contents';
+        document.getElementById('toc-dl-title').textContent = lang === 'ru' ? 'Содержание' : 'Contents';
 
         // Вкладка UPD
         document.getElementById('start-ru').style.display = lang === 'ru' ? 'block' : 'none';
